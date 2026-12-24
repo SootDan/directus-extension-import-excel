@@ -24,7 +24,45 @@
       <p class="info-text">{{ t('acceptedFormats') }}</p>
     </div>
 
-    <div v-if="previewData.length" class="step">
+    <div v-if="sheetRows.length" class="step">
+      <h2>{{ t('headerRowTitle') }}</h2>
+      <p class="info-text">{{ t('headerRowHelp') }}</p>
+
+      <label class="no-header">
+        <input type="radio" name="header-row" :checked="headerRow === 0" @change="selectHeaderRow(0)" />
+        {{ t('noHeaderRow') }}
+      </label>
+
+      <div class="header-picker">
+        <table>
+          <tbody>
+            <tr
+              v-for="(row, index) in headerCandidates"
+              :key="'header-row-' + index"
+              :class="{ selected: headerRow === index + 1, skipped: index + 1 < headerRow }"
+              @click="selectHeaderRow(index + 1)"
+            >
+              <td class="row-number">
+                <label @click.stop>
+                  <input
+                    type="radio"
+                    name="header-row"
+                    :checked="headerRow === index + 1"
+                    @change="selectHeaderRow(index + 1)"
+                  />
+                  {{ index + 1 }}
+                </label>
+              </td>
+              <td v-for="col in sheetWidth" :key="col" :title="cellText(row[col - 1])">
+                {{ cellText(row[col - 1]) }}
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div v-if="headerRow !== null && columns.length" class="step">
       <h2>{{ t('columnMapping') }}</h2>
       <p class="info-text">{{ t('columnMappingHelp') }}</p>
 
@@ -35,11 +73,11 @@
           <div class="column">{{ t('targetField') }}</div>
         </div>
 
-        <div v-for="(col, index) in previewData[0]" :key="'mapping-row-' + index" class="mapping-row">
-          <div class="column"> {{ t('Column') }} {{ index + 1 }}</div>
+        <div v-for="(name, index) in columns" :key="'mapping-row-' + index" class="mapping-row">
+          <div class="column">{{ name || `${t('column')} ${index + 1}` }}</div>
 
           <div class="column example-data">
-            <div v-for="row in previewData.slice(0, 3)" :key="'example-' + index + '-' + row[index]">
+            <div v-for="(row, rowIndex) in exampleRows" :key="'example-' + index + '-' + rowIndex">
               {{ row[index] }}
             </div>
           </div>
@@ -58,7 +96,7 @@
       </div>
     </div>
 
-    <div v-if="previewData.length && contactFields.length" class="step">
+    <div v-if="headerRow !== null && columns.length && contactFields.length" class="step">
       <h2>{{ t('keyFieldTitle') }}</h2>
       <VSelect
         v-model="keyField"
@@ -73,7 +111,7 @@
       <p class="info-text">{{ t('keyFieldHelp2') }}</p>
     </div>
 
-    <div v-if="selectedFile" class="step">
+    <div v-if="headerRow !== null && columns.length" class="step">
       <h2>{{ t('importTitle') }}</h2>
       <VButton
         @click="importFile"
@@ -116,7 +154,7 @@
 </template>
 
 <script setup>
-import { ref, computed, onMounted } from 'vue';
+import { ref, shallowRef, computed, onMounted } from 'vue';
 import { useApi, useStores } from '@directus/extensions-sdk';
 import * as XLSX from 'xlsx';
 import { useI18n } from 'vue-i18n';
@@ -134,7 +172,8 @@ const selectedCollection = ref(null);
 const collections = ref([]);
 const contactFields = ref([]);
 const selectedFile = ref(null);
-const previewData = ref([]);
+const sheetRows = shallowRef([]);
+const headerRow = ref(null); // Excel row number, 0 = no header, null = not chosen yet
 const mapping = ref({});
 const importResult = ref(null); 
 const successMessage = ref('');
@@ -209,6 +248,40 @@ function getAvailableFields(currentIndex) {
 }
 
 
+// 🏷️ Header row selection
+const MAX_HEADER_CANDIDATES = 50;
+const EXAMPLE_ROW_COUNT = 3;
+
+const headerCandidates = computed(() => sheetRows.value.slice(0, MAX_HEADER_CANDIDATES));
+const sheetWidth = computed(() => widthOf(headerCandidates.value));
+const dataRows = computed(() => sheetRows.value.slice(headerRow.value ?? 0));
+
+const exampleRows = computed(() =>
+  dataRows.value.filter((row) => row.some((value) => cellText(value) !== '')).slice(0, EXAMPLE_ROW_COUNT)
+);
+
+// Column names from the header row. Empty string if a column has no name.
+const columns = computed(() => {
+  const header = headerRow.value ? sheetRows.value[headerRow.value - 1] : [];
+  const width = Math.max(header.length, widthOf(dataRows.value));
+  return Array.from({ length: width }, (_, index) => cellText(header[index]));
+});
+
+function widthOf(rows) {
+  return rows.reduce((width, row) => Math.max(width, row.length), 0);
+}
+
+function cellText(value) {
+  return value === undefined || value === null ? '' : String(value).trim();
+}
+
+function selectHeaderRow(rowNumber) {
+  headerRow.value = rowNumber;
+  // Keep the fields already chosen for columns that still exist
+  mapping.value = Object.fromEntries(columns.value.map((_, index) => [index, mapping.value[index] || '']));
+}
+
+
 // 📤 Import Excel file
 async function importFile() {
   try {
@@ -217,6 +290,7 @@ async function importFile() {
     formData.append('file', selectedFile.value);
     formData.append('collection', selectedCollection.value);
     formData.append('mapping', JSON.stringify(mapping.value));
+    formData.append('headerRow', String(headerRow.value));
     if (keyField.value) {
       formData.append('keyField', keyField.value);
     }
@@ -255,12 +329,9 @@ function handleFileUpload(e) {
     const data = new Uint8Array(e.target.result);
     const workbook = XLSX.read(data, { type: 'array' });
     const sheet = workbook.Sheets[workbook.SheetNames[0]];
-    const rows = sheetToRows(sheet);
-    previewData.value = rows.slice(0, 5);
-
-    const cols = previewData.value[0]?.length || 0;
+    headerRow.value = null;
     mapping.value = {};
-    for (let i = 0; i < cols; i++) mapping.value[i] = '';
+    sheetRows.value = sheetToRows(sheet);
   };
   reader.readAsArrayBuffer(file);
 }
@@ -309,6 +380,58 @@ onMounted(async () => {
   margin-bottom: 30px;
   padding: 0 46px;
 }
+.no-header {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 10px 0;
+  cursor: pointer;
+}
+
+.header-picker {
+  max-height: 360px;
+  overflow: auto;
+  border: 1px solid var(--theme--border-color, #ccc);
+  border-radius: 6px;
+}
+
+.header-picker table {
+  border-collapse: collapse;
+}
+
+.header-picker tr {
+  cursor: pointer;
+}
+
+.header-picker tr:hover {
+  background: var(--theme--background-subdued, #f0f4f9);
+}
+
+.header-picker tr.skipped {
+  opacity: 0.45;
+}
+
+.header-picker tr.selected {
+  background: var(--theme--primary-background, #e8e4ff);
+  font-weight: bold;
+}
+
+.header-picker td {
+  max-width: 200px;
+  padding: 6px 12px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  border-bottom: 1px solid var(--theme--border-color-subdued, #eee);
+}
+
+.header-picker .row-number label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
 .mapping-table {
   display: flex;
   flex-direction: column;

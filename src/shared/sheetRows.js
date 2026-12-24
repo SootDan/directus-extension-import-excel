@@ -5,7 +5,7 @@ import * as XLSX from 'xlsx';
  *
  * Excel often declares a range down to row 1,048,576 when a whole column is
  * formatted. Converting that range takes several seconds, so it is shortened first.
- * The start of the range is kept, so row and column positions do not change.
+ * Rows always start at row 1 of the sheet, so `rows[n - 1]` is row n in Excel.
  */
 export function sheetToRows(sheet) {
   if (!sheet?.['!ref']) return [];
@@ -20,8 +20,9 @@ export function sheetToRows(sheet) {
     lastRow = Math.max(lastRow, XLSX.utils.decode_cell(address).r);
   }
 
-  if (lastRow < range.s.r) return [];
+  if (lastRow < 0) return [];
 
+  range.s.r = 0;
   range.e.r = Math.min(range.e.r, lastRow);
   return XLSX.utils.sheet_to_json(sheet, { header: 1, range });
 }

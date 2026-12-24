@@ -1,7 +1,7 @@
 {
 	"name": "@dge46862/directus-extension-import-excel",
 	"homepage": "https://github.com/SootDan/directus-extension-import-excel",
-	"description": "Import Excel files (.xlsx) without headers and manually map them to Directus collections. Forked from FazCodeFR.",
+	"description": "Import Excel files (.xlsx), choose the header row and manually map the columns to Directus collections. Forked from FazCodeFR.",
 	"icon": "upload_file",
 	"version": "1.1.1",
 	"keywords": [

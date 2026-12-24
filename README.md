@@ -1,11 +1,12 @@
 # Directus Extension: Import Excel
 
 Updated fork work-in-progress. Original is [by FazCodeFR](https://github.com/FazCodeFR/directus-extension-import-excel).  
-📥 A Directus custom **bundle** (module + endpoint) to import `.xlsx` Excel files **without headers** and manually map them to a collection's fields.
+📥 A Directus custom **bundle** (module + endpoint) to import `.xlsx` Excel files and manually map their columns to a collection's fields.
 
 ## 🚀 Features
 
 - Upload `.xlsx` files via a custom UI
+- **Choose the header row**: titles and extra header rows above it are skipped, only the rows below are imported (files without a header work too)
 - Manual mapping of file columns to Directus collection fields
 - Support for **multiple collections**
 - **Optional upsert**: update items using a unique key (works only with fields marked as `unique` in Directus)

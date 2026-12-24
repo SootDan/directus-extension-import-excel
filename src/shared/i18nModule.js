@@ -5,7 +5,11 @@ export const messages = {
     chooseCollection: '1️⃣ Choose target collection',
     uploadExcelFile: '2️⃣ Upload an Excel file',
     acceptedFormats: 'Accepted formats: .xlsx, .xls',
-    columnMapping: '3️⃣ Column Mapping',
+    headerRowTitle: '3️⃣ Choose the header row',
+    headerRowHelp:
+      'Click the row that contains the column names. Only the rows below it are imported. If the header spans several rows, choose the last one.',
+    noHeaderRow: 'No header: import all rows',
+    columnMapping: '4️⃣ Column Mapping',
     columnMappingHelp:
       'Match each column from the file to a field in the database. A preview of the first rows is shown.',
     sourceColumn: 'Source column',
@@ -18,7 +22,7 @@ export const messages = {
       'Optional: This field will be used to update existing items during import.',
     keyFieldHelp2:
       'The field must be unique in the target collection.',
-    importTitle: '4️⃣ Import',
+    importTitle: '5️⃣ Import',
     importSuccess: 'Import successful.',
     importButton: 'Import',
     importError: 'An error occurred during import.',
@@ -36,7 +40,11 @@ export const messages = {
     chooseCollection: '1️⃣ Choisissez la collection cible',
     uploadExcelFile: '2️⃣ Importez un fichier Excel',
     acceptedFormats: 'Formats acceptés : .xlsx, .xls',
-    columnMapping: '3️⃣ Mappage des colonnes',
+    headerRowTitle: '3️⃣ Choisissez la ligne d’en-tête',
+    headerRowHelp:
+      'Cliquez sur la ligne qui contient les noms des colonnes. Seules les lignes situées en dessous sont importées. Si l’en-tête occupe plusieurs lignes, choisissez la dernière.',
+    noHeaderRow: 'Pas d’en-tête : importer toutes les lignes',
+    columnMapping: '4️⃣ Mappage des colonnes',
     columnMappingHelp:
       'Associez chaque colonne du fichier à un champ dans la base de données. Un aperçu des premières lignes est affiché.',
     sourceColumn: 'Colonne source',
@@ -49,7 +57,7 @@ export const messages = {
       'Facultatif : Le champ clé sera utilisé pour mettre à jour les éléments existants lors de l’import.',
     keyFieldHelp2:
       'Le champ doit être unique dans la collection cible.',
-    importTitle: '4️⃣ Importer',
+    importTitle: '5️⃣ Importer',
     importSuccess: 'Import réussi.',
     importButton: 'Importer',
     importError: 'Une erreur est survenue pendant l’import.',
@@ -68,7 +76,12 @@ export const messages = {
     columnMappingHelp: "Her sütun için eşleşecek alanı seçin",
     chooseCollection: '1️⃣ Hedef koleksiyonu seçin',
     uploadExcelFile: '2️⃣ Excel dosyası yükle',
-    columnMapping: '3️⃣ Sütun Eşleştirme',
+    headerRowTitle: '3️⃣ Başlık satırını seçin',
+    headerRowHelp:
+      'Sütun adlarını içeren satıra tıklayın. Yalnızca altındaki satırlar içe aktarılır. Başlık birden fazla satırdan oluşuyorsa sonuncusunu seçin.',
+    noHeaderRow: 'Başlık yok: tüm satırları içe aktar',
+    columnMapping: '4️⃣ Sütun Eşleştirme',
+    column: 'Sütun',
     sourceColumn: 'Kaynak sütun',
     exampleData: 'Örnek veri',
     targetField: 'Hedef alan',
@@ -76,7 +89,7 @@ export const messages = {
     keyFieldLabel: 'Anahtar alan (benzersiz)',
     keyFieldHelp1: 'İsteğe bağlı: Bu alan, içe aktarma sırasında mevcut öğeleri güncellemek için kullanılacaktır.',
     keyFieldHelp2: 'Alan, hedef koleksiyonda benzersiz olmalıdır.',
-    importTitle: '4️⃣ İçe Aktar',
+    importTitle: '5️⃣ İçe Aktar',
     importSuccess: 'İçe aktarma başarılı.',
     importButton: 'İçe Aktar',
     importError: 'İçe aktarma sırasında bir hata oluştu.',

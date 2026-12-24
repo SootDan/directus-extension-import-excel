@@ -51,6 +51,11 @@ export default function registerEndpoint(router, { services, getSchema, logger }
       if (!req.body.mapping)
         return res.status(400).json({ message: messages.missingMapping });
 
+      // Excel row number of the header (1-based). 0 or missing: no header.
+      const headerRow = Number(req.body.headerRow || 0);
+      if (!Number.isSafeInteger(headerRow) || headerRow < 0)
+        return res.status(400).json({ message: messages.invalidHeaderRow });
+
       const schema = await getSchema();
       const collectionName = req.body.collection;
       const mapping = JSON.parse(req.body.mapping);
@@ -83,6 +88,7 @@ export default function registerEndpoint(router, { services, getSchema, logger }
           item.__rowIndex = rowIndex + 1;
           return item;
         })
+        .slice(headerRow) // skip the header and everything above it
         .filter((item) => Object.keys(item).length > 1);
 
       if (items.length === 0)
