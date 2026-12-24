@@ -7,13 +7,15 @@ Updated fork work-in-progress. Original is [by FazCodeFR](https://github.com/Faz
 
 - Upload `.xlsx` files via a custom UI
 - **Choose the header row**: titles and extra header rows above it are skipped, only the rows below are imported (files without a header work too)
+- **Upper/lower case per column**: import `KOWALSKI` as `Kowalski`, with a live preview
+- **Dates**: Excel dates are imported as `YYYY-MM-DD`. Date fields also accept text dates as `YYYY-MM-DD`, `DD.MM.YYYY` or `MM/DD/YYYY`; rows with other values are reported as errors
 - Manual mapping of file columns to Directus collection fields
 - Support for **multiple collections**
 - **Optional upsert**: update items using a unique key (works only with fields marked as `unique` in Directus)
 - **Field mapping redesigned**: vertical layout inspired by [NocoDB's import system](https://nocodb.com/docs/product-docs/tables/import-data-into-existing-table#field-mapping)
 - **Clear and detailed feedback**:
 - **Loading indicator** during import to show progress
-- Interface and API fully **translated** (English, French & Turkish)
+- Interface and API fully **translated** (English, French, German & Turkish)
 - Codebase fully rewritten in **English** for easier contributions
 
 ## 📸 Screenshots

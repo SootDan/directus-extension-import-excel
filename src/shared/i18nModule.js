@@ -1,5 +1,5 @@
 export const messages = {
-  // IA translation for English
+  // AI translation for English
   'en-US': {
     title: 'Import Excel',
     chooseCollection: '1️⃣ Choose target collection',
@@ -16,6 +16,11 @@ export const messages = {
     column: 'Column',
     exampleData: 'Example data',
     targetField: 'Target field',
+    caseMode: 'Upper/lower case',
+    case_none: 'Unchanged',
+    case_title: 'Title Case',
+    case_upper: 'UPPER CASE',
+    case_lower: 'lower case',
     keyFieldTitle: '🗝️ (Optional) - Choose the key field for update',
     keyFieldLabel: 'Key field (unique)',
     keyFieldHelp1:
@@ -33,6 +38,9 @@ export const messages = {
     selectFieldPlaceholder: 'Field',
     errorsDetected: 'Errors were detected on the following rows:',
     copyErrors: 'Copy all errors',
+    errorRow: 'Row {row}: {error}',
+    copySuccess: 'The errors were copied to the clipboard.',
+    copyFailed: 'The errors could not be copied to the clipboard.',
   },
   // Original French translations
   'fr-FR': {
@@ -51,6 +59,11 @@ export const messages = {
     column: 'Colonne',
     exampleData: 'Exemple de données',
     targetField: 'Champ cible',
+    caseMode: 'Majuscules/minuscules',
+    case_none: 'Inchangé',
+    case_title: 'Première Lettre En Majuscule',
+    case_upper: 'MAJUSCULES',
+    case_lower: 'minuscules',
     keyFieldTitle: '🗝️ (Facultatif) - Choisissez le champ clé pour la mise à jour',
     keyFieldLabel: 'Champ clé (unique)',
     keyFieldHelp1:
@@ -68,8 +81,11 @@ export const messages = {
     selectFieldPlaceholder: 'Champ',
     errorsDetected: 'Des erreurs ont été détectées sur les lignes suivantes :',
     copyErrors: 'Copier toutes les erreurs',
+    errorRow: 'Ligne {row} : {error}',
+    copySuccess: 'Les erreurs ont été copiées dans le presse-papiers.',
+    copyFailed: 'Impossible de copier les erreurs dans le presse-papiers.',
   },
-  // IA translation for Turkish
+  // AI translation for Turkish
   'tr-TR': {
     title: 'Excel İçe Aktar',
     acceptedFormats: "Sadece .xlsx ve .xls formatındakiler desteklenmektedir.",
@@ -85,6 +101,11 @@ export const messages = {
     sourceColumn: 'Kaynak sütun',
     exampleData: 'Örnek veri',
     targetField: 'Hedef alan',
+    caseMode: 'Büyük/küçük harf',
+    case_none: 'Değiştirme',
+    case_title: 'Baş Harfler Büyük',
+    case_upper: 'BÜYÜK HARF',
+    case_lower: 'küçük harf',
     keyFieldTitle: '🗝️ (İsteğe bağlı) - Güncelleme için ana alanı seçin',
     keyFieldLabel: 'Anahtar alan (benzersiz)',
     keyFieldHelp1: 'İsteğe bağlı: Bu alan, içe aktarma sırasında mevcut öğeleri güncellemek için kullanılacaktır.',
@@ -100,6 +121,51 @@ export const messages = {
     selectFieldPlaceholder: 'Alan',
     errorsDetected: 'Aşağıdaki satırlarda hatalar tespit edildi:',
     copyErrors: 'Tüm hataları kopyala',
-  }
+    errorRow: 'Satır {row}: {error}',
+    copySuccess: 'Hatalar panoya kopyalandı.',
+    copyFailed: 'Hatalar panoya kopyalanamadı.',
+  },
+  // AI translation for German
+  'de-DE': {
+    title: 'Excel-Import',
+    chooseCollection: '1️⃣ Zielsammlung auswählen',
+    uploadExcelFile: '2️⃣ Excel-Datei hochladen',
+    acceptedFormats: 'Unterstützte Formate: .xlsx, .xls',
+    headerRowTitle: '3️⃣ Kopfzeile auswählen',
+    headerRowHelp:
+      'Klicken Sie auf die Zeile mit den Spaltennamen. Nur die Zeilen darunter werden importiert. Besteht die Kopfzeile aus mehreren Zeilen, wählen Sie die letzte.',
+    noHeaderRow: 'Keine Kopfzeile: alle Zeilen importieren',
+    columnMapping: '4️⃣ Spalten zuordnen',
+    columnMappingHelp:
+      'Ordnen Sie jeder Spalte der Datei ein Feld in der Datenbank zu. Die ersten Zeilen werden als Vorschau angezeigt.',
+    sourceColumn: 'Spalte in der Datei',
+    column: 'Spalte',
+    exampleData: 'Beispieldaten',
+    targetField: 'Zielfeld',
+    caseMode: 'Groß-/Kleinschreibung',
+    case_none: 'Unverändert',
+    case_title: 'Große Anfangsbuchstaben',
+    case_upper: 'GROSSBUCHSTABEN',
+    case_lower: 'kleinbuchstaben',
+    keyFieldTitle: '🗝️ (Optional) - Schlüsselfeld für die Aktualisierung auswählen',
+    keyFieldLabel: 'Schlüsselfeld (eindeutig)',
+    keyFieldHelp1:
+      'Optional: Anhand dieses Feldes werden vorhandene Elemente beim Import aktualisiert.',
+    keyFieldHelp2:
+      'Das Feld muss in der Zielsammlung eindeutig sein.',
+    importTitle: '5️⃣ Importieren',
+    importSuccess: 'Import erfolgreich.',
+    importButton: 'Importieren',
+    importError: 'Beim Import ist ein Fehler aufgetreten.',
+    fileLabel: 'Excel-Datei',
+    filePlaceholder: 'Excel-Datei auswählen',
+    selectCollectionPlaceholder: 'Sammlung auswählen',
+    selectKeyFieldPlaceholder: 'Schlüsselfeld auswählen',
+    selectFieldPlaceholder: 'Feld',
+    errorsDetected: 'In den folgenden Zeilen sind Fehler aufgetreten:',
+    copyErrors: 'Alle Fehler kopieren',
+    errorRow: 'Zeile {row}: {error}',
+    copySuccess: 'Die Fehler wurden in die Zwischenablage kopiert.',
+    copyFailed: 'Die Fehler konnten nicht in die Zwischenablage kopiert werden.',
+  },
 };
-

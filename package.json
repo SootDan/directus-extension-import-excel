@@ -3,7 +3,7 @@
 	"homepage": "https://github.com/SootDan/directus-extension-import-excel",
 	"description": "Import Excel files (.xlsx), choose the header row and manually map the columns to Directus collections. Forked from FazCodeFR.",
 	"icon": "upload_file",
-	"version": "1.1.1",
+	"version": "1.1.2",
 	"keywords": [
 		"directus",
 		"directus-extension",

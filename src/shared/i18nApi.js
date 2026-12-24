@@ -1,10 +1,11 @@
 export const backendMessages = {
-  // IA translation for English
+  // AI translation for English
   'en-US': {
     missingFile: 'Missing Excel file.',
     missingCollection: 'Missing target collection.',
     missingMapping: 'Missing mapping.',
     invalidHeaderRow: 'Invalid header row.',
+    invalidDate: 'Field "{field}": "{value}" is not a valid date (YYYY-MM-DD, DD.MM.YYYY or MM/DD/YYYY).',
     emptyFile: 'Empty Excel file.',
     noValidItems: 'No valid items to import. Check your mapping.',
     missingKeyForUpsert: 'An item is missing the required key field "{keyField}" for upsert.',
@@ -13,7 +14,11 @@ export const backendMessages = {
     created: 'created',
     updated: 'updated',
     failed: 'errors',
-    none: 'no changes'
+    none: 'no changes',
+    fieldError: 'Field "{field}": {type} ({code})',
+    fieldValue: 'value: "{value}"',
+    unknownField: 'unknown',
+    unknownError: 'Unknown error'
   },
   // Original French translations
   'fr-FR': {
@@ -21,6 +26,7 @@ export const backendMessages = {
     missingCollection: 'Collection cible manquante.',
     missingMapping: 'Mapping manquant.',
     invalidHeaderRow: 'Ligne d’en-tête invalide.',
+    invalidDate: 'Champ "{field}" : "{value}" n’est pas une date valide (AAAA-MM-JJ, JJ.MM.AAAA ou MM/JJ/AAAA).',
     emptyFile: 'Fichier Excel vide.',
     noValidItems: 'Aucun élément valide à importer. Vérifiez le mapping.',
     missingKeyForUpsert: 'Un élément ne contient pas la clé "{keyField}" requise pour l’upsert.',
@@ -29,14 +35,19 @@ export const backendMessages = {
     created: 'créés',
     updated: 'mis à jour',
     failed: 'erreurs',
-    none: 'aucun changement'
+    none: 'aucun changement',
+    fieldError: 'Champ "{field}" : {type} ({code})',
+    fieldValue: 'valeur : "{value}"',
+    unknownField: 'inconnu',
+    unknownError: 'Erreur inconnue'
   },
-  // // IA translation for Turkish
+  // AI translation for Turkish
   'tr-TR': {
     missingFile: 'Excel dosyası eksik.',
     missingCollection: 'Hedef koleksiyon eksik.',
     missingMapping: 'Eşleştirme eksik.',
     invalidHeaderRow: 'Geçersiz başlık satırı.',
+    invalidDate: '"{field}" alanı: "{value}" geçerli bir tarih değil (YYYY-AA-GG, GG.AA.YYYY veya AA/GG/YYYY).',
     emptyFile: 'Excel dosyası boş.',
     noValidItems: 'İçe aktarılacak geçerli öğe yok. Eşleştirmeyi kontrol edin.',
     missingKeyForUpsert: 'Bir öğede upsert için gereken "{keyField}" anahtar alanı eksik.',
@@ -45,6 +56,31 @@ export const backendMessages = {
     created: 'oluşturuldu',
     updated: 'güncellendi',
     failed: 'hatalar',
-    none: 'değişiklik yok'
+    none: 'değişiklik yok',
+    fieldError: '"{field}" alanı: {type} ({code})',
+    fieldValue: 'değer: "{value}"',
+    unknownField: 'bilinmiyor',
+    unknownError: 'Bilinmeyen hata'
+  },
+  // AI translation for German
+  'de-DE': {
+    missingFile: 'Es fehlt die Excel-Datei.',
+    missingCollection: 'Es fehlt die Zielsammlung.',
+    missingMapping: 'Es fehlt die Spaltenzuordnung.',
+    invalidHeaderRow: 'Ungültige Kopfzeile.',
+    invalidDate: 'Feld „{field}“: „{value}“ ist kein gültiges Datum (JJJJ-MM-TT, TT.MM.JJJJ oder MM/TT/JJJJ).',
+    emptyFile: 'Die Excel-Datei ist leer.',
+    noValidItems: 'Keine gültigen Elemente zum Importieren. Prüfen Sie die Spaltenzuordnung.',
+    missingKeyForUpsert: 'Bei einem Element fehlt das Schlüsselfeld „{keyField}“, das für die Aktualisierung nötig ist.',
+    internalError: 'Interner Fehler beim Excel-Import: {error}',
+    processedItemsPrefix: 'Elemente verarbeitet:',
+    created: 'erstellt',
+    updated: 'aktualisiert',
+    failed: 'fehlerhaft',
+    none: 'keine Änderungen',
+    fieldError: 'Feld „{field}“: {type} ({code})',
+    fieldValue: 'Wert: „{value}“',
+    unknownField: 'unbekannt',
+    unknownError: 'Unbekannter Fehler'
   }
 };

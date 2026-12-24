@@ -71,6 +71,7 @@
           <div class="column">{{ t('sourceColumn') }}</div>
           <div class="column">{{ t('exampleData') }}</div>
           <div class="column">{{ t('targetField') }}</div>
+          <div class="column">{{ t('caseMode') }}</div>
         </div>
 
         <div v-for="(name, index) in columns" :key="'mapping-row-' + index" class="mapping-row">
@@ -78,7 +79,7 @@
 
           <div class="column example-data">
             <div v-for="(row, rowIndex) in exampleRows" :key="'example-' + index + '-' + rowIndex">
-              {{ row[index] }}
+              {{ previewValue(row[index], index) }}
             </div>
           </div>
 
@@ -90,6 +91,15 @@
               item-value="value"
               clearable
               :placeholder="t('selectFieldPlaceholder')"
+            />
+          </div>
+
+          <div class="column">
+            <VSelect
+              v-model="caseModes[index]"
+              :items="caseModeItems"
+              item-text="label"
+              item-value="value"
             />
           </div>
         </div>
@@ -132,7 +142,7 @@
       {{ successMessage || errorMessage }}
     </div>
 
-    <!-- ℹ️ Détail en bas : erreurs ligne par ligne -->
+    <!-- ℹ️ Details at the bottom: errors row by row -->
     <div v-if="failedRows.length > 0" class="alert info">
       <strong>{{ t('errorsDetected') }}</strong>
       <VButton
@@ -145,7 +155,7 @@
       </VButton>
       <ul>
         <li v-for="row in failedRows" :key="row.row">
-          Ligne {{ row.row }}{{ row.key ? ` (clé : ${row.key})` : '' }} : {{ row.error }}
+          {{ errorText(row) }}
         </li>
       </ul>
     </div>
@@ -156,18 +166,18 @@
 <script setup>
 import { ref, shallowRef, computed, onMounted } from 'vue';
 import { useApi, useStores } from '@directus/extensions-sdk';
-import * as XLSX from 'xlsx';
 import { useI18n } from 'vue-i18n';
 import { messages } from '../shared/i18nModule';
-import { sheetToRows } from '../shared/sheetRows';
+import { readRows } from '../shared/sheetRows';
+import { CASE_MODES, convertValue } from '../shared/convertValue';
 
 
-// Stores et API
+// Stores and API
 const api = useApi();
 const { useCollectionsStore } = useStores();
 const collectionsStore = useCollectionsStore();
 
-// État
+// State
 const selectedCollection = ref(null);
 const collections = ref([]);
 const contactFields = ref([]);
@@ -175,6 +185,7 @@ const selectedFile = ref(null);
 const sheetRows = shallowRef([]);
 const headerRow = ref(null); // Excel row number, 0 = no header, null = not chosen yet
 const mapping = ref({});
+const caseModes = ref({}); // column index -> case mode
 const importResult = ref(null); 
 const successMessage = ref('');
 const errorMessage = ref('');
@@ -197,7 +208,7 @@ async function fetchProjectInfo() {
   }
 }
 
-const { t } = useI18n({
+const { t, locale } = useI18n({
   locale: projectLanguage.value,
   messages,
 });
@@ -227,7 +238,7 @@ async function fetchFields(collection) {
           const match = translations.find((t) => t.language === projectLanguage.value);
           if (match?.translation) label = match.translation;
         }
-        return { value: f.field, label };
+        return { value: f.field, label, type: f.type };
       });
 
     console.log(`✅ Fields recovered for ${collection} :`, contactFields.value);
@@ -244,7 +255,7 @@ function getAvailableFields(currentIndex) {
 
   return contactFields.value
     .filter(field => !usedFields.includes(field.value))
-    .sort((a, b) => a.label.localeCompare(b.label)); // tri alphabétique
+    .sort((a, b) => a.label.localeCompare(b.label)); // alphabetical order
 }
 
 
@@ -275,10 +286,19 @@ function cellText(value) {
   return value === undefined || value === null ? '' : String(value).trim();
 }
 
+const caseModeItems = computed(() => CASE_MODES.map((mode) => ({ value: mode, label: t(`case_${mode}`) })));
+
+// Shows a value the way it will be imported. Invalid dates are shown unchanged.
+function previewValue(value, index) {
+  const fieldType = contactFields.value.find((field) => field.value === mapping.value[index])?.type;
+  return convertValue(value, { caseMode: caseModes.value[index], fieldType }) ?? value;
+}
+
 function selectHeaderRow(rowNumber) {
   headerRow.value = rowNumber;
   // Keep the fields already chosen for columns that still exist
   mapping.value = Object.fromEntries(columns.value.map((_, index) => [index, mapping.value[index] || '']));
+  caseModes.value = Object.fromEntries(columns.value.map((_, index) => [index, caseModes.value[index] || 'none']));
 }
 
 
@@ -290,6 +310,8 @@ async function importFile() {
     formData.append('file', selectedFile.value);
     formData.append('collection', selectedCollection.value);
     formData.append('mapping', JSON.stringify(mapping.value));
+    formData.append('caseModes', JSON.stringify(caseModes.value));
+    formData.append('language', locale.value);
     formData.append('headerRow', String(headerRow.value));
     if (keyField.value) {
       formData.append('keyField', keyField.value);
@@ -326,27 +348,26 @@ function handleFileUpload(e) {
 
   const reader = new FileReader();
   reader.onload = (e) => {
-    const data = new Uint8Array(e.target.result);
-    const workbook = XLSX.read(data, { type: 'array' });
-    const sheet = workbook.Sheets[workbook.SheetNames[0]];
     headerRow.value = null;
     mapping.value = {};
-    sheetRows.value = sheetToRows(sheet);
+    caseModes.value = {};
+    sheetRows.value = readRows(new Uint8Array(e.target.result), 'array');
   };
   reader.readAsArrayBuffer(file);
 }
 
-// 📋 Copy errors to clipboard
-function copyErrors() {
-  const errorText = failedRows.value.map(row => {
-    return `Ligne ${row.row}${row.key ? ` (clé : ${row.key})` : ''} : ${row.error}`;
-  }).join('\n');
+function errorText({ row, error }) {
+  return t('errorRow', { row, error });
+}
 
-  navigator.clipboard.writeText(errorText).then(() => {
-    alert('Les erreurs ont été copiées dans le presse-papiers.');
-  }).catch(() => {
-    alert('Impossible de copier les erreurs dans le presse-papiers.');
-  });
+// 📋 Copy errors to clipboard
+async function copyErrors() {
+  try {
+    await navigator.clipboard.writeText(failedRows.value.map(errorText).join('\n'));
+    alert(t('copySuccess'));
+  } catch {
+    alert(t('copyFailed'));
+  }
 }
 
 const alertType = computed(() => {
@@ -364,7 +385,7 @@ const alertType = computed(() => {
 });
 
 
-// 🔁 Initialisation
+// 🔁 Initialization
 onMounted(async () => {
   await fetchProjectInfo();
   collections.value = availableCollections.value;
@@ -437,15 +458,13 @@ onMounted(async () => {
   flex-direction: column;
   gap: 10px;
   margin-top: 10px;
-  width: 60%;
-  max-width: 60%;
-  padding-right: 20px;
+  width: 100%;
   box-sizing: border-box;
 }
 
 .mapping-row {
   display: grid;
-  grid-template-columns: 1fr 1fr 2fr;
+  grid-template-columns: 1fr 1fr 1.5fr 1.5fr;
   gap: 20px;
   align-items: center;
 }
@@ -469,7 +488,7 @@ onMounted(async () => {
   border-radius: 4px;
 }
 
-/* Alertes */
+/* Alerts */
 .alert {
   padding: 12px 46px;
   border-radius: 6px;
