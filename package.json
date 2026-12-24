@@ -1,7 +1,7 @@
 {
-	"name": "directus-extension-import-excel",
-	"homepage": "https://github.com/FazCodeFR/directus-extension-import-excel#readme",
-	"description": "Import Excel files (.xlsx) without headers and manually map them to Directus collections.",
+	"name": "@dge46862/directus-extension-import-excel",
+	"homepage": "https://github.com/SootDan/directus-extension-import-excel",
+	"description": "Import Excel files (.xlsx) without headers and manually map them to Directus collections. Forked from FazCodeFR.",
 	"icon": "upload_file",
 	"version": "1.1.1",
 	"keywords": [
@@ -9,7 +9,7 @@
 		"directus-extension",
 		"directus-extension-bundle"
 	],
-	"author": "FazCode",
+	"author": "FazCode, SootDan",
 	"license": "MIT",
 	"type": "module",
 	"files": [
@@ -33,7 +33,7 @@
 				"source": "src/import-excel-api/index.js"
 			}
 		],
-		"host": ">=10.10.10"
+		"host": ">=12.6.0"
 	},
 	"scripts": {
 		"start": "vite",
@@ -57,10 +57,10 @@
 	"main": "src/index.js",
 	"repository": {
 		"type": "git",
-		"url": "git+https://github.com/FazCodeFR/directus-extension-import-excel.git"
+		"url": "git+https://github.com/SootDan/directus-extension-import-excel.git"
 	},
 	"bugs": {
-		"url": "https://github.com/FazCodeFR/directus-extension-import-excel/issues"
+		"url": "https://github.com/SootDan/directus-extension-import-excel/issues"
 	},
 	"overrides": {
 	"xlsx": "https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz"

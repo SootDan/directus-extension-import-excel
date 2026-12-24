@@ -1,6 +1,7 @@
 import multer from "multer";
 import * as XLSX from "xlsx";
 import { backendMessages } from "../shared/i18nApi.js"; // adapte le chemin
+import { sheetToRows } from "../shared/sheetRows.js";
 
 function formatMessage(template, params) {
   return template.replace(/\{(\w+)\}/g, (_, key) => params[key] || "");
@@ -62,7 +63,7 @@ export default function registerEndpoint(router, { services, getSchema, logger }
 
       const workbook = XLSX.read(req.file.buffer, { type: "buffer" });
       const sheet = workbook.Sheets[workbook.SheetNames[0]];
-      const rows = XLSX.utils.sheet_to_json(sheet, { header: 1 });
+      const rows = sheetToRows(sheet);
 
       if (rows.length === 0)
         return res.status(400).json({ message: messages.emptyFile });

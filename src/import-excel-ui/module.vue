@@ -121,6 +121,7 @@ import { useApi, useStores } from '@directus/extensions-sdk';
 import * as XLSX from 'xlsx';
 import { useI18n } from 'vue-i18n';
 import { messages } from '../shared/i18nModule';
+import { sheetToRows } from '../shared/sheetRows';
 
 
 // Stores et API
@@ -254,7 +255,7 @@ function handleFileUpload(e) {
     const data = new Uint8Array(e.target.result);
     const workbook = XLSX.read(data, { type: 'array' });
     const sheet = workbook.Sheets[workbook.SheetNames[0]];
-    const rows = XLSX.utils.sheet_to_json(sheet, { header: 1 });
+    const rows = sheetToRows(sheet);
     previewData.value = rows.slice(0, 5);
 
     const cols = previewData.value[0]?.length || 0;

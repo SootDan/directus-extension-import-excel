@@ -1,5 +1,6 @@
 # Directus Extension: Import Excel
 
+Updated fork work-in-progress. Original is [by FazCodeFR](https://github.com/FazCodeFR/directus-extension-import-excel).  
 📥 A Directus custom **bundle** (module + endpoint) to import `.xlsx` Excel files **without headers** and manually map them to a collection's fields.
 
 ## 🚀 Features
@@ -24,7 +25,7 @@
 
 Install directly from the **Directus Marketplace**
 
-Search for "Import Excel" or "Fazcode" in the Marketplace of your app settings, navigate to the extension page, and click "Install Extension"
+Search for "Import Excel" or "dge46862" in the Marketplace of your app settings, navigate to the extension page, and click "Install Extension"
 
 Don't forget to go to **Settings** > **Project Settings** > **Modules bars** > activate the "Import Excel" module to display it in the side menu.
 
@@ -34,9 +35,9 @@ Don't forget to go to **Settings** > **Project Settings** > **Modules bars** > a
 1. Clone the repository into your Directus `extensions` folder:
 
 ```bash
-git clone https://github.com/FazCodeFR/directus-extension-import-excel.git
+git clone https://github.com/SootDan/directus-extension-import-excel.git
 cd directus-extension-import-excel
-npm install
+npm install --allow-remote=root # flag needed by npm 12+, because xlsx is installed from the SheetJS CDN
 npm run build
 ```
 2. Restart your Directus instance to load the new extension.
@@ -62,5 +63,7 @@ This project is licensed under the MIT License.
 
 ## ✅ Compatibility
 
-Tested with **Directus v11.8.0**
+Tested with **Directus v12.6.0**
+
+⚠️ Uninstall the original `directus-extension-import-excel` before you install this fork. Both use the same module and endpoint names, and v1.1.0 of the original always fails with "Missing mapping.".
 
